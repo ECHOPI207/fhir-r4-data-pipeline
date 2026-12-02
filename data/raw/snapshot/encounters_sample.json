@@ -1,0 +1,25 @@
+{
+"nhanes-110387": [],
+"nhanes-111640": [],
+"nhanes-112200": [],
+"nhanes-112383": [],
+"nhanes-112787": [
+{"id": "463713", "meta": {"lastUpdated": "2026-11-03T22:37:50.114-05:00", "source": "#YbfVUUxaFCR5dSPC", "versionId": "1"}, "participant": [{"individual": {"display": "王大明", "reference": "Practitioner/166909"}}], "period": {"start": "2026-11-04"}, "resourceType": "Encounter", "status": "in-progress", "subject": {"reference": "Patient/nhanes-112787"}}
+],
+"nhanes-113268": [],
+"nhanes-115106": [],
+"nhanes-115168": [],
+"nhanes-116163": [],
+"nhanes-117806": [],
+"nhanes-117807": [],
+"nhanes-118185": [],
+"nhanes-118520": [],
+"nhanes-118762": [],
+"nhanes-120300": [],
+"nhanes-120412": [],
+"nhanes-122534": [],
+"nhanes-123231": [],
+"nhanes-123324": [],
+"nhanes-123867": [],
+"retrieved_at": {"user_local": "2026-12-02T18:46:45.791+02:00", "user_timezone": "Africa/Cairo", "utc": "2026-12-02T16:46:45.791Z"}
+}

@@ -1,0 +1,18 @@
+{
+"alarms": [
+{"bpm": 123.0, "minute": 12, "priority": "moderate", "rule": ">= 120/min sustained"},
+{"bpm": 149.0, "minute": 27, "priority": "high", "rule": ">= 140/min sustained"},
+{"bpm": 128.0, "minute": 48, "priority": "low", "rule": "single sample >= 120/min (possible artefact)"}
+],
+"bp_panels_with_both_values": 470,
+"bp_systolic_le_diastolic": 18,
+"bundle_entries": 7,
+"bundle_valid_r4b": true,
+"encounters_for_sampled_patients": 1,
+"observation_rows_flattened": 2995,
+"parse_issues": {"BP panel without systolic/diastolic components": 3, "no valueQuantity": 28},
+"retrieved_at": {"user_local": "2026-12-02T18:46:21.024+02:00", "user_timezone": "Africa/Cairo", "utc": "2026-12-02T16:46:21.024Z"},
+"snapshot": {"fetched_at_utc": "2026-12-02T09:53:05+00:00", "requests_made": 45, "server": "https://hapi.fhir.org/baseR4"},
+"unit_unconvertible": {"as is": 2952, "converted [degF]->Cel": 11, "missing value": 28, "unknown unit": 1},
+"validation": {"Observation": {"invalid": 85, "resources": 2500, "top_errors": {"effectiveDateTime": 71, "status": 14}, "valid": 2415}, "Patient": {"invalid": 0, "resources": 1091, "top_errors": {}, "valid": 1091}}
+}

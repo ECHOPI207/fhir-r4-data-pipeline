@@ -1,0 +1,17 @@
+{
+"all_checks_passed": true,
+"checks": [
+{"htest_label_kept": true, "reference": "Patient/933806", "type_matches": true},
+{"htest_label_kept": true, "reference": "Observation/933807", "subject_resolves_to_created_patient": true, "type_matches": true, "value_matches": true},
+{"htest_label_kept": true, "implicated_resolves_to_created_observation": true, "reference": "DetectedIssue/933808", "severity_matches": true, "type_matches": true},
+{"htest_label_kept": true, "reference": "Observation/933809", "subject_resolves_to_created_patient": true, "type_matches": true, "value_matches": true},
+{"htest_label_kept": true, "implicated_resolves_to_created_observation": true, "reference": "DetectedIssue/933810", "severity_matches": true, "type_matches": true},
+{"htest_label_kept": true, "reference": "Observation/933811", "subject_resolves_to_created_patient": true, "type_matches": true, "value_matches": true},
+{"htest_label_kept": true, "implicated_resolves_to_created_observation": true, "reference": "DetectedIssue/933812", "severity_matches": true, "type_matches": true}
+],
+"posted_at_utc": "2026-12-02T10:03:23+00:00",
+"requests_made": 8,
+"resources_created": 7,
+"retrieved_at": {"user_local": "2026-12-02T18:46:26.167+02:00", "user_timezone": "Africa/Cairo", "utc": "2026-12-02T16:46:26.167Z"},
+"server": "https://hapi.fhir.org/baseR4"
+}

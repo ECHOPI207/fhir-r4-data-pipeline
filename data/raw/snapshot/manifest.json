@@ -1,0 +1,12 @@
+{
+"encounter_sample_patients": 20,
+"encounters_sampled": 1,
+"fetched_at_utc": "2026-12-02T09:53:05+00:00",
+"max_pages_per_code": 5,
+"observations_per_loinc": {"59408-5": 500, "8310-5": 500, "85354-9": 500, "8867-4": 500, "9279-1": 500},
+"page_size": 100,
+"requests_made": 45,
+"retrieved_at": {"user_local": "2026-12-02T18:46:44.663+02:00", "user_timezone": "Africa/Cairo", "utc": "2026-12-02T16:46:44.663Z"},
+"server": "https://hapi.fhir.org/baseR4",
+"server_warnings": []
+}

@@ -1,0 +1,7 @@
+loinc_code,measure,target_unit,values,missing_value,unit_missing_or_unknown,unit_respelled_to_ucum,converted_degF,implausible,missing_date,future_date,usable,usable_pct,median,p25,p75
+59408-5,SpO2 (pulse oximetry),%,500,0,0,0,0,0,108,0,500,100.0,97.0,96.0,98.0
+8310-5,Body temperature,Cel,500,2,1,23,11,2,100,0,495,99.0,36.8,36.7,37.2
+8462-4,Diastolic BP,mm[Hg],495,0,0,11,0,0,11,0,495,100.0,82.0,76.0,88.0
+8480-6,Systolic BP,mm[Hg],497,25,0,11,0,18,11,0,454,91.3,126.0,118.0,135.0
+8867-4,Heart rate,/min,500,1,0,2,0,0,3,0,499,99.8,71.0,62.5,81.0
+9279-1,Respiratory rate,/min,500,0,0,42,0,0,2,3,500,100.0,15.0,13.0,16.0

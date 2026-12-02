@@ -1,0 +1,12 @@
+{
+"entry": [
+{"resource": {"birthDate": "1980-02-03", "gender": "female", "id": "p1", "identifier": [{"system": "urn:example", "value": "X1"}], "name": [{"family": "Fixture", "given": ["Test"]}], "resourceType": "Patient"}},
+{"resource": {"code": {"coding": [{"code": "8867-4", "system": "http://loinc.org"}]}, "effectiveDateTime": "2024-05-01T08:00:00+00:00", "id": "hr1", "resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/p1"}, "valueQuantity": {"code": "/min", "system": "http://unitsofmeasure.org", "unit": "beats/min", "value": 72}}},
+{"resource": {"code": {"coding": [{"code": "85354-9", "system": "http://loinc.org"}]}, "component": [{"code": {"coding": [{"code": "8480-6", "system": "http://loinc.org"}]}, "valueQuantity": {"unit": "mmHg", "value": 128}}, {"code": {"coding": [{"code": "8462-4", "system": "http://loinc.org"}]}, "valueQuantity": {"unit": "mmHg", "value": 82}}], "effectiveDateTime": "2024-05-01T08:00:00+00:00", "id": "bp1", "resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/p1"}}},
+{"resource": {"code": {"coding": [{"code": "8310-5", "system": "http://loinc.org"}]}, "effectiveDateTime": "2024-05-01", "id": "t1", "resourceType": "Observation", "status": "final", "subject": {"reference": "Patient/p1"}, "valueQuantity": {"unit": "degF", "value": 98.6}}},
+{"resource": {"code": {"coding": [{"code": "9279-1", "system": "http://loinc.org"}]}, "effectiveDateTime": "2024-05-01T08:00:00", "id": "bad1", "resourceType": "Observation", "subject": {"reference": "Patient/p1"}}}
+],
+"resourceType": "Bundle",
+"retrieved_at": {"user_local": "2026-12-02T18:46:35.180+02:00", "user_timezone": "Africa/Cairo", "utc": "2026-12-02T16:46:35.180Z"},
+"type": "searchset"
+}
