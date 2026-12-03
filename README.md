@@ -1,5 +1,7 @@
 # FHIR R4 Data Pipeline
 
+[![CI](https://github.com/ECHOPI207/fhir-r4-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ECHOPI207/fhir-r4-data-pipeline/actions/workflows/ci.yml)
+
 From raw FHIR vitals to a validated DetectedIssue alarm bundle — with the invalid 3.4% explained, not hidden.
 
 ## What it does
