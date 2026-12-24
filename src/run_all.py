@@ -100,7 +100,8 @@ def main() -> None:
                "unit_unconvertible": df["conversion"].value_counts().to_dict(),
                "alarms": [{"minute": a.minute, "priority": a.priority, "bpm": float(a.bpm),
                            "rule": a.rule} for a in alarms],
-               "bundle_entries": len(bundle["entry"]), "bundle_valid_r4b": True}
+               "bundle_entries": len(bundle["entry"]),
+               "bundle_validation": alarm_bundle.validation_record(bundle)}
     (REPORTS_DIR / "pipeline_summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print(quality.to_string(index=False))
     print(json.dumps(summary, indent=2, default=str))

@@ -162,6 +162,35 @@ def validate_bundle(bundle: dict) -> list[str]:
     return problems
 
 
+def validation_record(bundle: dict) -> dict:
+    """What was actually checked on this bundle, and what was not.
+
+    The summary used to carry a literal True for this. It happened to be
+    correct, because run_all raises before writing the summary if the bundle
+    does not validate, but a constant is not a result: it would keep saying
+    valid if the check above it were ever moved or removed. This runs the
+    check and reports it, together with the checks this project does not do.
+    """
+    try:
+        Bundle.model_validate(bundle)
+        structural, error = True, None
+    except Exception as exc:                      # noqa: BLE001 - recorded, not raised
+        structural, error = False, f"{type(exc).__name__}: {exc}"[:300]
+    problems = []
+    if structural:
+        problems = validate_bundle(bundle)
+    return {
+        "method": "fhir.resources R4B model validation, plus every Reference "
+                  "resolving to a fullUrl inside the bundle",
+        "structurally_valid_r4b": structural,
+        "structural_error": error,
+        "unresolved_references": len(problems),
+        "not_checked": ["official HL7 FHIR Validator",
+                        "US Core or any other profile",
+                        "terminology bindings against a server"],
+    }
+
+
 def iter_references(node) -> list[str]:
     """All 'reference' strings anywhere inside a resource."""
     refs = []

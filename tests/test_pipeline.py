@@ -119,3 +119,49 @@ def test_relative_ref_strips_history_and_base():
 def test_transaction_rejects_non_transaction_bundle(fake_session_factory):
     with pytest.raises(ValueError, match="transaction"):
         client(fake_session_factory([])).transaction({"resourceType": "Bundle", "type": "collection"})
+
+
+# --- what "valid" covers, and what the committed artefacts actually are ---
+import json as _json
+from pathlib import Path as _Path
+
+ROOT = _Path(__file__).resolve().parents[1]
+
+def test_validation_record_says_what_was_not_checked():
+    bundle = _json.loads((ROOT / "output" / "simulated_alarm_bundle.json").read_text())
+    record = alarm_bundle.validation_record(bundle)
+    assert "fhir.resources R4B" in record["method"]
+    assert record["not_checked"] == [
+        "official HL7 FHIR Validator",
+        "US Core or any other profile",
+        "terminology bindings against a server",
+    ], "the record names the checks this project does not run"
+
+
+def test_committed_bundle_validates_once_the_added_key_is_removed():
+    raw = _json.loads((ROOT / "output" / "simulated_alarm_bundle.json").read_text())
+    assert "retrieved_at" in raw, (
+        "the committed file carries a retrieved_at stamp added after the run; "
+        "if it is gone, the README section about it should go too")
+    assert alarm_bundle.validation_record(raw)["structurally_valid_r4b"] is False, (
+        "FHIR forbids extra top-level keys, so the file as committed does not validate")
+    raw.pop("retrieved_at")
+    clean = alarm_bundle.validation_record(raw)
+    assert clean["structurally_valid_r4b"] is True
+    assert clean["unresolved_references"] == 0, (
+        "the bundle the pipeline builds is valid; only the stamp on the file is not")
+
+
+def test_summary_no_longer_asserts_validity_as_a_constant():
+    source = (ROOT / "src" / "run_all.py").read_text()
+    assert '"bundle_valid_r4b": True' not in source, (
+        "validity is recorded from a check, not written as a literal")
+    assert "validation_record(bundle)" in source
+
+
+def test_readme_does_not_claim_official_validation():
+    text = (ROOT / "README.md").read_text()
+    assert "official HL7 FHIR Validator" in text, "the README says which validator is not run"
+    assert "Not in this repository" in text, (
+        "the HbA1c cohort analysis has no code, data or output here and the README says so")
+    assert not list(ROOT.glob("**/*hba1c*")), "no HbA1c artefact has appeared without the README changing"
